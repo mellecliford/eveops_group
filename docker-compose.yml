@@ -28,7 +28,7 @@ services:
       DATABASE_URL: postgres://eveops:${POSTGRES_PASSWORD:-eveops-change-me}@db:5432/eveops
       ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:-replace-this-admin-session-secret-now}
     ports:
-      - "8080:8080"
+      - "80:8080"
     depends_on:
       db:
         condition: service_healthy
