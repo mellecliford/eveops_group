@@ -16,7 +16,9 @@ services:
 
   web:
     build:
-      context: .
+      # Hostinger's Docker screen only downloads this file. A git context
+      # lets that screen build the site without a copy of the folder.
+      context: ${BUILD_CONTEXT:-https://github.com/mellecliford/eveops_group.git#main}
       args:
         VITE_PUBLIC_HOSTNAME: ${VITE_PUBLIC_HOSTNAME:-eveopsgroup.cloud}
     environment:
