@@ -36,10 +36,12 @@ services:
       - traefik.enable=true
       - traefik.docker.network=traefik-proxy
       - traefik.http.routers.eveops.rule=Host(`eveops.cloud`) || Host(`www.eveops.cloud`)
+      - traefik.http.routers.eveops.priority=1000
       - traefik.http.routers.eveops.entrypoints=websecure
       - traefik.http.routers.eveops.tls.certresolver=letsencrypt
       - traefik.http.services.eveops.loadbalancer.server.port=8080
       - traefik.http.routers.eveops-http.rule=Host(`eveops.cloud`) || Host(`www.eveops.cloud`)
+      - traefik.http.routers.eveops-http.priority=1000
       - traefik.http.routers.eveops-http.entrypoints=web
       - traefik.http.routers.eveops-http.middlewares=eveops-https
       - traefik.http.middlewares.eveops-https.redirectscheme.scheme=https
