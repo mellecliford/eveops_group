@@ -11,7 +11,7 @@ COPY . .
 ARG VITE_PUBLIC_HOSTNAME=eveopsgroup.cloud
 ENV VITE_PUBLIC_HOSTNAME=$VITE_PUBLIC_HOSTNAME
 ENV NITRO_PRESET=node-server
-RUN node scripts/with-app-env.mjs vite build
+RUN node scripts/with-app-env.mjs ./node_modules/.bin/vite build
 
 FROM node:22-bookworm-slim AS run
 WORKDIR /app
