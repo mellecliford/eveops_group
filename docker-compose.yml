@@ -16,11 +16,9 @@ services:
 
   web:
     build:
-      # Hostinger's Docker screen only downloads this file. A git context
-      # lets that screen build the site without a copy of the folder.
       context: ${BUILD_CONTEXT:-https://github.com/mellecliford/eveops_group.git#main}
       args:
-        VITE_PUBLIC_HOSTNAME: ${VITE_PUBLIC_HOSTNAME:-eveops.cloud}
+        VITE_PUBLIC_HOSTNAME: ${VITE_PUBLIC_HOSTNAME:-eveopsgroup.cloud}
     environment:
       NODE_ENV: production
       PORT: "8080"
@@ -29,48 +27,10 @@ services:
       ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:-replace-this-admin-session-secret-now}
     ports:
       - "8090:8080"
-    networks:
-      - default
-      - traefik-proxy
-    labels:
-      - traefik.enable=true
-      - traefik.docker.network=traefik-proxy
-      - traefik.http.routers.eveops.rule=Host(`eveops.cloud`) || Host(`www.eveops.cloud`)
-      - traefik.http.routers.eveops.priority=1000
-      - traefik.http.routers.eveops.entrypoints=websecure
-      - traefik.http.routers.eveops.tls.certresolver=letsencrypt
-      - traefik.http.services.eveops.loadbalancer.server.port=8080
-      - traefik.http.routers.eveops-http.rule=Host(`eveops.cloud`) || Host(`www.eveops.cloud`)
-      - traefik.http.routers.eveops-http.priority=1000
-      - traefik.http.routers.eveops-http.entrypoints=web
-      - traefik.http.routers.eveops-http.middlewares=eveops-https
-      - traefik.http.middlewares.eveops-https.redirectscheme.scheme=https
     depends_on:
       db:
         condition: service_healthy
     restart: unless-stopped
 
-  caddy:
-    profiles: ["public"]
-    image: caddy:2
-    ports:
-      - "80:80"
-      - "443:443"
-    environment:
-      SITE_HOST: ${SITE_HOST:-eveopsgroup.cloud}
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy-data:/data
-      - caddy-config:/config
-    depends_on:
-      - web
-    restart: unless-stopped
-
 volumes:
   eveops-db:
-  caddy-data:
-  caddy-config:
-
-networks:
-  traefik-proxy:
-    external: true
